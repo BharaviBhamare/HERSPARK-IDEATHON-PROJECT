@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflectra — Dashboard & Emotional Traceability</title>
+
+    <!-- Design System Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <!-- Toast Container -->
+    <div id="reflectra-toast-container"></div>
+
+    <div class="dashboard-layout">
+
+        <!-- =========================================================
+             SIDEBAR NAVIGATION
+             ========================================================= -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <a href="/dashboard" class="sidebar-brand">
+                    <div class="brand-icon-box small">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6a6 6 0 0 0-6 6"/>
+                            <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="brand-name-group">
+                        <span class="brand-title">reflectra</span>
+                        <span class="brand-sub">MOOD TRACEABILITY</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <nav class="sidebar-nav">
+                <span class="nav-section-label">OVERVIEW</span>
+                <a href="/dashboard" class="nav-item active">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/checkin" class="nav-item">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span>Daily Check-in</span>
+                </a>
+                <a href="/journal" class="nav-item">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span>Reflection Journal</span>
+                </a>
+
+                <span class="nav-section-label">EXPLORE YOURSELF</span>
+                <a href="/emotion-map" class="nav-item">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                    <span>Emotion Map</span>
+                </a>
+                <a href="/why-ladder" class="nav-item">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Why-Ladder</span>
+                </a>
+                <a href="/patterns" class="nav-item">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span>Behavioral Patterns</span>
+                </a>
+                <a href="/vocabulary" class="nav-item">
+                    <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    <span>Emotion Vocabulary</span>
+                </a>
+            </nav>
+
+            <!-- Bottom User Profile Card -->
+            <div class="sidebar-footer">
+                <div class="user-profile-badge">
+                    <div class="avatar-circle" id="userAvatar">ML</div>
+                    <div class="user-text-info">
+                        <span class="user-name" id="userName">Maya Lin</span>
+                        <span class="user-role">Cohort Lead · v2.4</span>
+                    </div>
+                    <a href="/" class="btn-logout" title="Sign out / Switch account">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT WORKSPACE
+             ========================================================= -->
+        <main class="dashboard-main">
+
+            <!-- Top Utility & Greeting Bar -->
+            <header class="top-nav-bar">
+                <div class="nav-left">
+                    <span class="location-crumb">Dashboard / Today's State</span>
+                    <h1 class="welcome-heading" id="dynamicGreeting">Good morning, Maya</h1>
+                    <p class="welcome-date" id="currentDateStr">Tuesday, September 29, 2026 · Week 39</p>
+                </div>
+
+                <div class="nav-right">
+                    <!-- Reflection Status Pill -->
+                    <div class="status-indicator-pill" id="reflectionStatusBadge">
+                        <span class="status-pulse-dot warning" id="statusDot"></span>
+                        <span class="status-label" id="statusLabel">Today's Check-in Pending</span>
+                    </div>
+
+                    <!-- Streak Badge -->
+                    <div class="streak-pill">
+                        <span class="streak-icon">🔥</span>
+                        <strong class="streak-count" id="streakCount">7-Day Streak</strong>
+                    </div>
+
+                    <!-- Notification Button -->
+                    <button type="button" class="btn-icon-soft" id="notificationBtn" aria-label="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- =========================================================
+                 SECTION 1: TODAY / WELCOME SUMMARY METRICS
+                 ========================================================= -->
+            <section class="section-container welcome-summary-grid">
+                <div class="metric-card">
+                    <span class="metric-header-tag">CURRENT REFLECTION STATUS</span>
+                    <div class="metric-body">
+                        <h3 id="cardStatusHeading">Check-in Open</h3>
+                        <p id="cardStatusDesc">Morning baseline waiting to be captured.</p>
+                    </div>
+                    <div class="metric-footer-action">
+                        <a href="#dailyCheckinSection" class="subtle-link">Complete check-in ↓</a>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-header-tag">7-DAY EMOTIONAL STABILITY</span>
+                    <div class="metric-body">
+                        <div class="metric-stat-group">
+                            <span class="big-stat">88%</span>
+                            <span class="growth-tag positive">+4% vs last week</span>
+                        </div>
+                        <p>Stable anchor with resilient recovery.</p>
+                    </div>
+                    <div class="metric-footer-action">
+                        <a href="#emotionalSnapshotSection" class="subtle-link">View trajectory ↓</a>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-header-tag">PRIMARY BEHAVIORAL ANCHOR</span>
+                    <div class="metric-body">
+                        <h3>Deep Sleep Regularity</h3>
+                        <p>&gt;7.2h sleep elevates afternoon clarity by 38%.</p>
+                    </div>
+                    <div class="metric-footer-action">
+                        <a href="#patternsSection" class="subtle-link">Inspect patterns ↓</a>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-header-tag">VOCABULARY RESOLUTION</span>
+                    <div class="metric-body">
+                        <div class="metric-stat-group">
+                            <span class="big-stat">14</span>
+                            <span class="growth-tag neutral">High Granularity</span>
+                        </div>
+                        <p>Distinct emotional nuances logged this month.</p>
+                    </div>
+                    <div class="metric-footer-action">
+                        <a href="#vocabularySection" class="subtle-link">Expand vocabulary ↓</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 2: DAILY CHECK-IN (Interactive Mood, Energy, Emotions)
+                 ========================================================= -->
+            <section class="section-container" id="dailyCheckinSection">
+                <div class="card checkin-interactive-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag">DAILY REFLECTION PROTOCOL</span>
+                            <h2 class="card-title">Daily Check-in</h2>
+                            <p class="card-subtitle">Take 30 seconds to capture where your mind and body are right now.</p>
+                        </div>
+                        <span class="step-counter">Today's Entry</span>
+                    </div>
+
+                    <form id="dashboardCheckinForm" class="checkin-form">
+                        
+                        <!-- 1. Mood Selection -->
+                        <div class="checkin-block">
+                            <label class="block-label">1. Primary Mood State</label>
+                            <div class="mood-chips-grid">
+                                <label class="mood-chip">
+                                    <input type="radio" name="mood" value="Peaceful & Grounded" checked>
+                                    <span class="chip-content">
+                                        <span class="chip-icon">🌿</span>
+                                        <span class="chip-text">
+                                            <strong>Grounded</strong>
+                                            <small>Calm & balanced</small>
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="mood-chip">
+                                    <input type="radio" name="mood" value="Joyful & Flow">
+                                    <span class="chip-content">
+                                        <span class="chip-icon">✨</span>
+                                        <span class="chip-text">
+                                            <strong>In Flow</strong>
+                                            <small>Creative & engaged</small>
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="mood-chip">
+                                    <input type="radio" name="mood" value="Neutral & Steady">
+                                    <span class="chip-content">
+                                        <span class="chip-icon">⚖️</span>
+                                        <span class="chip-text">
+                                            <strong>Steady</strong>
+                                            <small>Even keel</small>
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="mood-chip">
+                                    <input type="radio" name="mood" value="Apprehensive">
+                                    <span class="chip-content">
+                                        <span class="chip-icon">🌧️</span>
+                                        <span class="chip-text">
+                                            <strong>Restless</strong>
+                                            <small>Anticipating tension</small>
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="mood-chip">
+                                    <input type="radio" name="mood" value="Drained & Overstimulated">
+                                    <span class="chip-content">
+                                        <span class="chip-icon">🔋</span>
+                                        <span class="chip-text">
+                                            <strong>Depleted</strong>
+                                            <small>Needs recharge</small>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2. Energy Slider / Battery -->
+                        <div class="checkin-block">
+                            <div class="energy-header-row">
+                                <label class="block-label">2. Energy Level</label>
+                                <span class="energy-display-badge" id="energyLabel">Level 4: Sustained & Focused</span>
+                            </div>
+                            <div class="energy-selector">
+                                <input type="range" id="energySlider" min="1" max="5" value="4" class="range-slider">
+                                <div class="slider-marks">
+                                    <span>1 · Depleted</span>
+                                    <span>2 · Low</span>
+                                    <span>3 · Moderate</span>
+                                    <span>4 · Sustained</span>
+                                    <span>5 · Peak Surge</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Basic Emotions Tags -->
+                        <div class="checkin-block">
+                            <label class="block-label">3. Emotion Nuances (Select all that apply)</label>
+                            <div class="emotion-tags-flex" id="emotionTagsList">
+                                <button type="button" class="tag-btn active" data-tag="Grateful">Grateful</button>
+                                <button type="button" class="tag-btn active" data-tag="Centered">Centered</button>
+                                <button type="button" class="tag-btn" data-tag="Restless">Restless</button>
+                                <button type="button" class="tag-btn" data-tag="Hopeful">Hopeful</button>
+                                <button type="button" class="tag-btn" data-tag="Fatigued">Fatigued</button>
+                                <button type="button" class="tag-btn" data-tag="Sensitive">Sensitive</button>
+                                <button type="button" class="tag-btn" data-tag="Inspired">Inspired</button>
+                                <button type="button" class="tag-btn" data-tag="Overstimulated">Overstimulated</button>
+                                <button type="button" class="tag-btn" data-tag="Wistful">Wistful</button>
+                                <button type="button" class="tag-btn" data-tag="Apprehensive">Apprehensive</button>
+                            </div>
+                        </div>
+
+                        <!-- Submit & Quick Action -->
+                        <div class="checkin-action-bar">
+                            <button type="submit" class="btn-primary" id="btnLogCheckin">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Save Today's Check-in</span>
+                            </button>
+
+                            <a href="/checkin" class="btn-secondary">
+                                <span>Open Guided Deep Reflection</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 3 & 4: EMOTIONAL SNAPSHOT & PATTERNS TO NOTICE
+                 ========================================================= -->
+            <div class="two-column-grid">
+
+                <!-- SECTION 3: Emotional Snapshot -->
+                <section class="card snapshot-card" id="emotionalSnapshotSection">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag">LONGITUDINAL TRACEABILITY</span>
+                            <h2 class="card-title">Emotional Snapshot</h2>
+                            <p class="card-subtitle">Recent emotional valence & stability over the last 7 days.</p>
+                        </div>
+                        <a href="/emotion-map" class="link-action">
+                            <span>Open Emotion Map</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Interactive SVG Curve -->
+                    <div class="chart-canvas-box">
+                        <svg class="chart-svg" viewBox="0 0 540 200" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="dashboardAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#357a5a" stop-opacity="0.3"/>
+                                    <stop offset="100%" stop-color="#357a5a" stop-opacity="0.0"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Grid lines -->
+                            <line x1="0" y1="40" x2="540" y2="40" stroke="#edf1ea" stroke-width="1" stroke-dasharray="3 3"/>
+                            <line x1="0" y1="100" x2="540" y2="100" stroke="#edf1ea" stroke-width="1"/>
+                            <line x1="0" y1="160" x2="540" y2="160" stroke="#edf1ea" stroke-width="1" stroke-dasharray="3 3"/>
+
+                            <!-- Area and Line -->
+                            <path d="M 30,130 C 90,120 120,60 180,75 C 240,90 270,140 330,80 C 390,40 430,90 510,50 L 510,190 L 30,190 Z" fill="url(#dashboardAreaGrad)"/>
+                            <path class="chart-path" d="M 30,130 C 90,120 120,60 180,75 C 240,90 270,140 330,80 C 390,40 430,90 510,50" stroke="#2a5f46" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                            <!-- Interactive Points -->
+                            <g class="chart-node" data-day="Mon" data-emotion="Grounded (Valence: 7.2)" data-energy="Energy: 75%">
+                                <circle cx="30" cy="130" r="5" fill="#ffffff" stroke="#2a5f46" stroke-width="2.5"/>
+                            </g>
+                            <g class="chart-node" data-day="Tue" data-emotion="In Flow (Valence: 8.5)" data-energy="Energy: 85%">
+                                <circle cx="105" cy="85" r="5" fill="#ffffff" stroke="#2a5f46" stroke-width="2.5"/>
+                            </g>
+                            <g class="chart-node" data-day="Wed" data-emotion="Focused (Valence: 8.0)" data-energy="Energy: 78%">
+                                <circle cx="180" cy="75" r="5" fill="#ffffff" stroke="#2a5f46" stroke-width="2.5"/>
+                            </g>
+                            <g class="chart-node" data-day="Thu" data-emotion="Overstimulated (Valence: 5.4)" data-energy="Energy: 45%">
+                                <circle cx="255" cy="130" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                            </g>
+                            <g class="chart-node" data-day="Fri" data-emotion="Recovering (Valence: 7.8)" data-energy="Energy: 70%">
+                                <circle cx="330" cy="80" r="5" fill="#ffffff" stroke="#2a5f46" stroke-width="2.5"/>
+                            </g>
+                            <g class="chart-node" data-day="Sat" data-emotion="Recharged (Valence: 9.1)" data-energy="Energy: 92%">
+                                <circle cx="420" cy="65" r="5" fill="#ffffff" stroke="#2a5f46" stroke-width="2.5"/>
+                            </g>
+                            <g class="chart-node" data-day="Sun" data-emotion="Centered (Valence: 8.9)" data-energy="Energy: 88%">
+                                <circle cx="510" cy="50" r="6" fill="#357a5a" stroke="#ffffff" stroke-width="2.5"/>
+                            </g>
+                        </svg>
+
+                        <!-- Chart Tooltip -->
+                        <div class="chart-tooltip" id="chartTooltip">
+                            <span class="tooltip-day">Sun</span>
+                            <strong class="tooltip-emotion">Centered (8.9)</strong>
+                            <small class="tooltip-energy">Energy: 88%</small>
+                        </div>
+                    </div>
+
+                    <!-- Days Legend -->
+                    <div class="chart-legend-days">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span class="current">Sun (Today)</span>
+                    </div>
+
+                    <div class="snapshot-footer-summary">
+                        <div class="summary-pill">
+                            <span class="bullet-dot"></span>
+                            <span>Dominant Tone: <strong>Centered & Resilient</strong></span>
+                        </div>
+                        <a href="/emotion-map" class="link-subtle-arrow">View in 2D Valence Space →</a>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: Pattern to Notice (AI Theme Detection - No Diagnosis) -->
+                <section class="card patterns-card" id="patternsSection">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag non-diagnostic">AI THEME DETECTION · NO DIAGNOSIS</span>
+                            <h2 class="card-title">Patterns to Notice</h2>
+                            <p class="card-subtitle">Empirical connections observed across your reflections.</p>
+                        </div>
+                        <a href="/patterns" class="link-action">
+                            <span>All Patterns</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="pattern-items-list">
+                        <!-- Theme 1: Academic / Assignments -->
+                        <div class="pattern-item">
+                            <div class="pattern-icon-box">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                </svg>
+                            </div>
+                            <div class="pattern-item-content">
+                                <div class="pattern-head">
+                                    <strong>Assignments & Workload Timing</strong>
+                                    <span class="badge-frequency">Frequent Trigger</span>
+                                </div>
+                                <p>Working past 11:15 PM correlates with a <strong>42% increase in morning restlessness</strong>. Sessions scheduled before 5 PM maintained calm focus.</p>
+                            </div>
+                        </div>
+
+                        <!-- Theme 2: Sleep & Recovery -->
+                        <div class="pattern-item">
+                            <div class="pattern-icon-box">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                            </div>
+                            <div class="pattern-item-content">
+                                <div class="pattern-head">
+                                    <strong>Sleep Regularity Buffer</strong>
+                                    <span class="badge-frequency positive">Protective Buffer</span>
+                                </div>
+                                <p>Sleep duration above 7.3 hours creates a measurable resilience buffer against afternoon task switching and unexpected schedule changes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Theme 3: Social Dynamics -->
+                        <div class="pattern-item">
+                            <div class="pattern-icon-box">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <div class="pattern-item-content">
+                                <div class="pattern-head">
+                                    <strong>Social Interaction Rhythms</strong>
+                                    <span class="badge-frequency">Observation</span>
+                                </div>
+                                <p>One-on-one walks or tea chats consistently raise mood valence. Large group interactions lasting over 2 hours signal a need for 45 min solo decompression.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pattern-disclaimer-box">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <span>Patterns are descriptive observational correlations from your notes, never clinical or medical diagnoses.</span>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- =========================================================
+                 SECTION 5 & 6: REFLECTION PROMPT & RECENT JOURNAL
+                 ========================================================= -->
+            <div class="two-column-grid">
+
+                <!-- SECTION 5: Guided Reflection Prompt -->
+                <section class="card prompt-card" id="reflectionPromptSection">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag">COGNITIVE ANCHOR</span>
+                            <h2 class="card-title">Daily Reflection Prompt</h2>
+                            <p class="card-subtitle">One question designed to slow down automatic thinking.</p>
+                        </div>
+                        <button type="button" class="btn-shuffle-prompt" id="btnShufflePrompt" title="New prompt">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 3 21 3 21 8"></polyline>
+                                <line x1="4" y1="20" x2="21" y2="3"></line>
+                                <polyline points="21 16 21 21 16 21"></polyline>
+                                <line x1="15" y1="15" x2="21" y2="21"></line>
+                                <line x1="4" y1="4" x2="9" y2="9"></line>
+                            </svg>
+                            <span>Shuffle</span>
+                        </button>
+                    </div>
+
+                    <div class="prompt-quote-box">
+                        <span class="quote-mark">“</span>
+                        <blockquote class="prompt-text" id="activePromptText">
+                            What is one expectation you placed on yourself today that you can consciously choose to release before tomorrow?
+                        </blockquote>
+                    </div>
+
+                    <!-- Quick inline reflection response -->
+                    <form id="quickPromptForm" class="quick-prompt-form">
+                        <textarea
+                            id="quickPromptResponse"
+                            class="quick-textarea"
+                            rows="3"
+                            placeholder="Write a brief 1-2 sentence response here... (saved directly to your reflection journal)"
+                        ></textarea>
+                        <div class="prompt-action-row">
+                            <span class="auto-save-note">🔒 Saved locally in encrypted storage</span>
+                            <button type="submit" class="btn-primary small" id="btnSavePrompt">
+                                <span>Save to Journal</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- SECTION 6: Recent Journal Preview -->
+                <section class="card recent-journal-card" id="recentJournalSection">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag">LATEST REFLECTION</span>
+                            <h2 class="card-title">Recent Journal</h2>
+                            <p class="card-subtitle">Your most recent captured thought and emotional context.</p>
+                        </div>
+                        <a href="/journal" class="link-action">
+                            <span>Full Journal</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="journal-entry-preview" id="latestJournalPreview">
+                        <div class="entry-meta-row">
+                            <span class="entry-date" id="previewDate">Yesterday, 9:15 PM</span>
+                            <span class="entry-tag-pill" id="previewTag">Evening Decompression</span>
+                        </div>
+                        <h4 class="entry-title" id="previewTitle">Unpacking project milestone tension</h4>
+                        <p class="entry-snippet" id="previewSnippet">
+                            Stepped away from the laptop at 8:30 PM. The initial tight chest feeling about unfinished slides eased up once I mapped out tomorrow’s top two focus blocks. Replaced rumination with a quiet cup of chamomile...
+                        </p>
+                        <div class="entry-tags-row">
+                            <span class="mini-tag">#Apprehensive</span>
+                            <span class="mini-tag">#Reframing</span>
+                            <span class="mini-tag">#Grounded</span>
+                        </div>
+                    </div>
+
+                    <div class="journal-card-footer">
+                        <a href="/journal" class="btn-secondary full-width">
+                            <span>Open Full Journal Archive</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- =========================================================
+                 SECTION 7: EMOTION VOCABULARY (Affect Labeling Precision)
+                 ========================================================= -->
+            <section class="section-container" id="vocabularySection">
+                <div class="card vocabulary-highlight-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag">AFFECT LABELING & GRANULARITY</span>
+                            <h2 class="card-title">Emotion Vocabulary</h2>
+                            <p class="card-subtitle">
+                                Psychological research shows that naming emotions with precision dampens amygdala reactivity.
+                            </p>
+                        </div>
+                        <a href="/vocabulary" class="link-action">
+                            <span>Open Lexicon Hub</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="vocab-words-grid">
+                        <!-- Word 1 -->
+                        <div class="vocab-card" data-word="Apprehensive">
+                            <div class="vocab-top">
+                                <span class="vocab-instead">Instead of "Stressed"</span>
+                                <strong class="vocab-term">Apprehensive</strong>
+                                <span class="vocab-phonetic">/ˌæp.rɪˈhen.sɪv/</span>
+                            </div>
+                            <p class="vocab-definition">
+                                A feeling of unease or slight dread about a specific upcoming event or uncertainty, rather than generalized panic.
+                            </p>
+                            <div class="vocab-guidance">
+                                <em>Clarity tip:</em> Identifying the specific event separates real concern from background noise.
+                            </div>
+                        </div>
+
+                        <!-- Word 2 -->
+                        <div class="vocab-card" data-word="Overstimulated">
+                            <div class="vocab-top">
+                                <span class="vocab-instead">Instead of "Angry" or "Overwhelmed"</span>
+                                <strong class="vocab-term">Overstimulated</strong>
+                                <span class="vocab-phonetic">/ˌoʊ.vɚˈstɪm.jə.leɪ.t̬ɪd/</span>
+                            </div>
+                            <p class="vocab-definition">
+                                Sensory, social, or cognitive inputs exceeding your nervous system's immediate bandwidth to process them.
+                            </p>
+                            <div class="vocab-guidance">
+                                <em>Clarity tip:</em> The remedy isn't fixing a problem, but removing sensory stimuli for 20 minutes.
+                            </div>
+                        </div>
+
+                        <!-- Word 3 -->
+                        <div class="vocab-card" data-word="Enervated">
+                            <div class="vocab-top">
+                                <span class="vocab-instead">Instead of "Tired"</span>
+                                <strong class="vocab-term">Enervated</strong>
+                                <span class="vocab-phonetic">/ˈen.ɚ.veɪ.t̬ɪd/</span>
+                            </div>
+                            <p class="vocab-definition">
+                                Drained of mental vigor or vital energy following intense, sustained analytical focus or emotional exertion.
+                            </p>
+                            <div class="vocab-guidance">
+                                <em>Clarity tip:</em> Differs from physical sleepiness; calls for quiet presence rather than just caffeine.
+                            </div>
+                        </div>
+
+                        <!-- Word 4 -->
+                        <div class="vocab-card" data-word="Wistful">
+                            <div class="vocab-top">
+                                <span class="vocab-instead">Instead of "Sad"</span>
+                                <strong class="vocab-term">Wistful</strong>
+                                <span class="vocab-phonetic">/ˈwɪst.fəl/</span>
+                            </div>
+                            <p class="vocab-definition">
+                                Characterized by melancholy yearning or thoughtful longing for a past moment, unhurried pace, or distant person.
+                            </p>
+                            <div class="vocab-guidance">
+                                <em>Clarity tip:</em> Honors what was meaningful without judging the nostalgia as negative.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 8: EXPLORE YOURSELF (Emotion Map, Why-Ladder, Vocabulary)
+                 ========================================================= -->
+            <section class="section-container" id="exploreSection">
+                <div class="section-head-simple">
+                    <span class="badge-tag">SELF-INQUIRY FRAMEWORKS</span>
+                    <h2 class="section-title">Explore Yourself</h2>
+                    <p class="section-desc">Interactive tools to dissect triggers, navigate emotional coordinates, and clarify root causes.</p>
+                </div>
+
+                <div class="explore-triad-grid">
+                    <!-- Tool 1: Emotion Map -->
+                    <a href="/emotion-map" class="explore-card">
+                        <div class="explore-icon-circle green">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                <line x1="8" y1="2" x2="8" y2="18"></line>
+                                <line x1="16" y1="6" x2="16" y2="22"></line>
+                            </svg>
+                        </div>
+                        <div class="explore-content">
+                            <h3>Emotion Map</h3>
+                            <p>Plot current feelings on a 2D coordinates landscape (Valence × Physiological Arousal). See where your moods cluster over time.</p>
+                        </div>
+                        <div class="explore-card-link">
+                            <span>Open Coordinate Map</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- Tool 2: Why-Ladder -->
+                    <a href="/why-ladder" class="explore-card">
+                        <div class="explore-icon-circle amber">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="explore-content">
+                            <h3>Why-Ladder Inquiry</h3>
+                            <p>Descend beneath surface-level reactions through a 5-step cognitive ladder to uncover the core value or assumption driving your state.</p>
+                        </div>
+                        <div class="explore-card-link">
+                            <span>Climb the Why-Ladder</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- Tool 3: Vocabulary -->
+                    <a href="/vocabulary" class="explore-card">
+                        <div class="explore-icon-circle blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <div class="explore-content">
+                            <h3>Vocabulary Lexicon</h3>
+                            <p>Replace vague descriptions with 64 nuanced psychological terms categorized by primary emotions (Joy, Fear, Anger, Sadness, Calm).</p>
+                        </div>
+                        <div class="explore-card-link">
+                            <span>Browse Lexicon Matrix</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 SECTION 9: BEHAVIORAL PATTERNS (5 Key Dimensions)
+                 ========================================================= -->
+            <section class="section-container" id="behavioralPatternsSection">
+                <div class="card behavioral-dimensions-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="badge-tag">MULTIDIMENSIONAL TRACKING</span>
+                            <h2 class="card-title">Behavioral Patterns</h2>
+                            <p class="card-subtitle">Tracking the 5 physical and environmental anchors that shape your daily mood.</p>
+                        </div>
+                        <a href="/patterns" class="link-action">
+                            <span>Detailed Analytics</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="dimensions-grid">
+                        
+                        <!-- 1. Sleep -->
+                        <div class="dimension-box">
+                            <div class="dim-head">
+                                <div class="dim-title-group">
+                                    <span class="dim-icon">🌙</span>
+                                    <strong>Sleep Rhythm</strong>
+                                </div>
+                                <span class="dim-metric">7.4h avg</span>
+                            </div>
+                            <div class="dim-progress-track">
+                                <div class="dim-progress-bar" style="width: 88%;"></div>
+                            </div>
+                            <div class="dim-notes">
+                                <span>88% Consistency Score</span>
+                                <p>Optimal bedtime window identified: 10:45 PM – 11:15 PM.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Energy -->
+                        <div class="dimension-box">
+                            <div class="dim-head">
+                                <div class="dim-title-group">
+                                    <span class="dim-icon">⚡</span>
+                                    <strong>Energy Fluctuations</strong>
+                                </div>
+                                <span class="dim-metric">Peak: 10 AM</span>
+                            </div>
+                            <div class="dim-progress-track">
+                                <div class="dim-progress-bar" style="width: 82%;"></div>
+                            </div>
+                            <div class="dim-notes">
+                                <span>High morning alertness</span>
+                                <p>Predictable 2:45 PM dip; best suited for low-friction tasks.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Exercise -->
+                        <div class="dimension-box">
+                            <div class="dim-head">
+                                <div class="dim-title-group">
+                                    <span class="dim-icon">🏃</span>
+                                    <strong>Exercise & Movement</strong>
+                                </div>
+                                <span class="dim-metric">4 / 7 days</span>
+                            </div>
+                            <div class="dim-progress-track">
+                                <div class="dim-progress-bar" style="width: 75%;"></div>
+                            </div>
+                            <div class="dim-notes">
+                                <span>+28% Mood Uplift</span>
+                                <p>Moderate cardio or brisk walks directly attenuate tension.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Social Interaction -->
+                        <div class="dimension-box">
+                            <div class="dim-head">
+                                <div class="dim-title-group">
+                                    <span class="dim-icon">💬</span>
+                                    <strong>Social Interaction</strong>
+                                </div>
+                                <span class="dim-metric">Balanced</span>
+                            </div>
+                            <div class="dim-progress-track">
+                                <div class="dim-progress-bar" style="width: 70%;"></div>
+                            </div>
+                            <div class="dim-notes">
+                                <span>1-on-1 Recharging</span>
+                                <p>Deep conversations elevate valence; group crowds fatigue after 2h.</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Study & Work Patterns -->
+                        <div class="dimension-box">
+                            <div class="dim-head">
+                                <div class="dim-title-group">
+                                    <span class="dim-icon">📚</span>
+                                    <strong>Study & Work Focus</strong>
+                                </div>
+                                <span class="dim-metric">4.5h deep</span>
+                            </div>
+                            <div class="dim-progress-track">
+                                <div class="dim-progress-bar" style="width: 85%;"></div>
+                            </div>
+                            <div class="dim-notes">
+                                <span>50-min sprint rhythm</span>
+                                <p>Short planned pauses prevent late-afternoon frustration spikes.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer note -->
+            <footer class="dashboard-footer">
+                <div class="footer-left">
+                    <span>Reflectra Emotional Traceability System · Prototype Build v2.4</span>
+                </div>
+                <div class="footer-right">
+                    <span>Private & Local First · No Medical Diagnosis</span>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

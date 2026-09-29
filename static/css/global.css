@@ -1,0 +1,191 @@
+/* =========================================================
+   REFLECTRA — DESIGN SYSTEM & TOKENS
+   Professional Emotional Traceability & Behavioral Health System
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Brand & Color Palette */
+    --forest-900: #0f2319;
+    --forest-800: #173426;
+    --forest-700: #1f4734;
+    --forest-600: #2a5f46;
+    --forest-500: #357a5a;
+    --forest-100: #e7f2ec;
+    --forest-50:  #f2f8f5;
+
+    --sage-600: #587463;
+    --sage-500: #6f8d7c;
+    --sage-400: #8ba898;
+    --sage-200: #c9dbd0;
+    --sage-100: #e5ede8;
+    --sage-50:  #f4f7f5;
+
+    --amber-600: #b45309;
+    --amber-500: #d97706;
+    --amber-100: #fef3c7;
+    --amber-50:  #fffbeb;
+
+    --violet-600: #6d28d9;
+    --violet-500: #8b5cf6;
+    --violet-100: #ede9fe;
+
+    --sky-600: #0284c7;
+    --sky-500: #0ea5e9;
+    --sky-100: #e0f2fe;
+
+    --coral-600: #dc2626;
+    --coral-500: #ef4444;
+    --coral-100: #fee2e2;
+
+    /* Neutrals */
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50:  #f8fafc;
+
+    --paper-bg:    #f7f8f5;
+    --paper-card:  #ffffff;
+    --paper-subtle:#f2f4ef;
+    --line:        #e2e7df;
+    --line-subtle: #edf1ea;
+
+    /* Semantic Mappings */
+    --ink:         var(--slate-900);
+    --ink-soft:    var(--slate-600);
+    --ink-muted:   var(--slate-400);
+    --surface:     var(--paper-card);
+    --border:      var(--line);
+    --primary:     var(--forest-800);
+    --primary-hover: var(--forest-900);
+    --accent:      var(--forest-600);
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    --font-body: var(--font-sans);
+    --font-display: var(--font-sans);
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px rgba(15, 35, 25, 0.04);
+    --shadow-sm: 0 2px 4px rgba(15, 35, 25, 0.05), 0 1px 2px rgba(15, 35, 25, 0.03);
+    --shadow-md: 0 4px 12px rgba(15, 35, 25, 0.06), 0 1px 3px rgba(15, 35, 25, 0.04);
+    --shadow-lg: 0 12px 28px -4px rgba(15, 35, 25, 0.08), 0 4px 8px -2px rgba(15, 35, 25, 0.03);
+    --shadow-xl: 0 20px 40px -8px rgba(15, 35, 25, 0.12);
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+}
+
+/* =========================================================
+   BASE RESET
+   ========================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--paper-bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Form Elements */
+button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: all 0.18s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+::selection {
+    background-color: var(--forest-800);
+    color: #ffffff;
+}
+
+/* =========================================================
+   GLOBAL TOAST NOTIFICATION SYSTEM
+   ========================================================= */
+#reflectra-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.reflectra-toast {
+    pointer-events: auto;
+    background: #ffffff;
+    color: var(--slate-900);
+    border: 1px solid var(--slate-200);
+    border-left: 4px solid var(--forest-600);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(-8px);
+    opacity: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.reflectra-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.reflectra-toast.toast-success {
+    border-left-color: #10b981;
+}
+
+.reflectra-toast.toast-error {
+    border-left-color: #ef4444;
+}
+
+.reflectra-toast.toast-info {
+    border-left-color: var(--forest-600);
+}
