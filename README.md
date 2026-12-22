@@ -48,16 +48,5 @@ HERSPARK-IDEATHON-PROJECT/
 │   ├── css/
 │   └── js/
 └── templates/
-```
 
-## 🚀 Run Locally
-```bash
-git clone https://github.com/<your-username>/HERSPARK-IDEATHON-PROJECT.git
-cd HERSPARK-IDEATHON-PROJECT
-pip install -r requirements.txt
-python app.py
-```
-Open `http://127.0.0.1:5000` in your browser.
 
-## 🔒 Disclaimer
-Reflectra is a non-diagnostic self-reflection tool, not a medical or clinical device.
